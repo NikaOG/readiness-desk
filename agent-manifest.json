@@ -1,0 +1,66 @@
+{
+  "brand": "Readiness Desk",
+  "networks": [
+    {
+      "name": "readiness_desk",
+      "front_man": "readiness_guide",
+      "hocon": "./readiness_desk.network.json",
+      "description": "Go through the basics of an investor file with the checklist: problem, market, business model, traction and documents. Add your own AI key below to start.",
+      "tags": ["agentified-website", "investor-readiness"],
+      "sample_queries": [
+        "Which sections of the checklist should I start with?",
+        "Why do investors ask how I reached my market size, and what should I have ready?",
+        "Record that I have interviews with customers, kept in a shared folder, and that I do not yet have a one-page summary.",
+        "Here is my problem statement: \"Small teams lose hours each week copying data between tools and nobody notices until a mistake costs money.\" Does it answer the problem questions?",
+        "Clear all my answers and start again.",
+        "Tell me how much my startup is worth."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "readiness_desk",
+    "front_man": "readiness_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1d4ed8" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "readiness_desk",
+        "front_man": "readiness_guide",
+        "aliases": ["readiness_desk", "readiness_guide"],
+        "url": "readiness_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_review_state", "get_section_guide", "set_answers", "reset_review"]
+  }
+}

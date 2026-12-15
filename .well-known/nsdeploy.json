@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "readiness_desk",
+      "front_man": "readiness_guide",
+      "aliases": [
+        "readiness_desk",
+        "readiness_guide"
+      ],
+      "url": "readiness_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

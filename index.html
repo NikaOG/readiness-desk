@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Readiness Desk: check your investor file before investors do</title>
+  <meta name="description" content="A free checklist and assistant that helps founders see which basics of an investor file are in place: problem, market, business model, traction and documents.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="brand">Readiness Desk</p>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#review">Your review</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#limits-heading">Limits</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>See what an investor will ask for, before they ask.</h1>
+      <p class="lead">Answer 26 short questions about your problem, market, business model, traction and documents. See what is in place, what is missing, and what to have ready for each point.</p>
+      <p><a class="button" href="#review">Start your review</a></p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol>
+        <li>The questions come from a written rubric on this site. Nobody generates them on the fly.</li>
+        <li>You answer for yourself: yes, partly, not yet, or not sure. You can add a note about where your evidence lives.</li>
+        <li>The page counts your answers and lists the points still open.</li>
+        <li>The assistant can walk you through each section, explain why a question matters, and record your answers when you tell it. It never makes up figures.</li>
+      </ol>
+    </section>
+
+    <section id="review">
+      <h2>Your review</h2>
+      <p id="summary-text" role="status"></p>
+      <p id="review-status" class="problem" role="alert"></p>
+      <h3>Open points</h3>
+      <ul id="gap-list"></ul>
+      <div id="sections"></div>
+      <p><button id="reset-btn" type="button">Clear all answers</button></p>
+      <p class="note">Your answers stay in this tab only and disappear when you close it.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Readiness Desk assistant</h2>
+      <p>It can take you through each section, explain why a question matters, read a paragraph you paste against the checklist, and record your answers when you say so.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Your key stays in this browser.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <h2 id="limits-heading">What this does not do</h2>
+    <ul id="limits"></ul>
+  </main>
+
+  <footer>
+    <p>A Piecewise studio project. A readiness checklist, not financial advice.</p>
+  </footer>
+</body>
+</html>
