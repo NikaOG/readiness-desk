@@ -23,6 +23,8 @@ export class App {
     this.sectionLabels = new Map();
     this.buildForm();
     this.buildLimits();
+    this.buildOverview();
+    document.getElementById("copy-btn").addEventListener("click", this.onCopy.bind(this));
     document.getElementById("reset-btn").addEventListener("click", this.onReset.bind(this));
     this.render();
   }
@@ -40,23 +42,27 @@ export class App {
   /** Draw one select and one note field for each question. */
   buildForm() {
     const host = document.getElementById("sections");
-    for (const section of SECTIONS) {
-      const box = document.createElement("section");
+    SECTIONS.forEach((section, index) => {
+      const box = document.createElement("details");
       box.className = "rubric-section";
+      box.id = `section-${section.id}`;
+      box.open = index === 0;
+      const summary = document.createElement("summary");
       const heading = document.createElement("h3");
       heading.textContent = section.title;
       const label = document.createElement("p");
       label.className = "section-coverage";
       this.sectionLabels.set(section.id, label);
+      summary.append(heading, label);
       const brief = document.createElement("p");
       brief.className = "section-brief";
       brief.textContent = section.brief;
-      box.append(heading, label, brief);
+      box.append(summary, brief);
       for (const question of section.questions) {
         box.append(this.buildQuestion(question));
       }
       host.append(box);
-    }
+    });
   }
 
   /**
@@ -89,12 +95,69 @@ export class App {
     note.placeholder = "Where is the evidence? (optional)";
     note.setAttribute("aria-label", `Note for: ${question.text}`);
     note.addEventListener("change", this.onNote.bind(this, question.id, note));
-    const why = document.createElement("p");
+    const fields = document.createElement("div");
+    fields.className = "question-row";
+    fields.append(select, note);
+    const why = document.createElement("details");
     why.className = "question-why";
-    why.textContent = `Why it matters: ${question.why} Have ready: ${question.ready}`;
-    row.append(text, select, note, why);
+    const whyLabel = document.createElement("summary");
+    whyLabel.textContent = "Why it matters, and what to have ready";
+    const whyText = document.createElement("p");
+    whyText.textContent = `Why it matters: ${question.why}`;
+    const readyText = document.createElement("p");
+    readyText.textContent = `Have ready: ${question.ready}`;
+    why.append(whyLabel, whyText, readyText);
+    row.append(text, fields, why);
     this.controls.set(question.id, { select, note });
     return row;
+  }
+
+  /** Draw one row per section for the overview next to the title, each linking to its section. */
+  buildOverview() {
+    this.overview = new Map();
+    const list = document.getElementById("section-overview");
+    for (const section of SECTIONS) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `#section-${section.id}`;
+      link.textContent = section.title;
+      const meter = document.createElement("div");
+      meter.className = "meter";
+      const fill = document.createElement("span");
+      meter.append(fill);
+      const pct = document.createElement("span");
+      pct.className = "pct";
+      item.append(link, meter, pct);
+      list.append(item);
+      this.overview.set(section.id, { fill, pct });
+    }
+  }
+
+  /**
+   * Copy the open points as plain text. Nothing leaves the browser.
+   * @return {string} The text that was copied, so it can be checked.
+   */
+  copyText() {
+    const state = this.getState();
+    const lines = [`Open points (${state.answeredCount} of ${state.questionCount} answered)`];
+    for (const point of state.openPoints) {
+      lines.push(`- [${point.answer}] ${point.question}`);
+    }
+    return lines.join("\n");
+  }
+
+  /** Handle the copy button. */
+  onCopy() {
+    const status = document.getElementById("copy-status");
+    const text = this.copyText();
+    if (typeof navigator === "undefined" || !navigator.clipboard) {
+      status.textContent = "Copying is not available in this browser.";
+      return;
+    }
+    navigator.clipboard.writeText(text).then(
+      () => { status.textContent = "Copied."; },
+      () => { status.textContent = "Could not copy. Select the open points above instead."; },
+    );
   }
 
   /** List what the tool does not do, from the same source the assistant reads. */
@@ -346,6 +409,9 @@ export class App {
     for (const section of state.sections) {
       this.sectionLabels.get(section.id).textContent =
         `${section.coveragePercent}% in place · ${section.counts.unanswered} not answered`;
+      const row = this.overview.get(section.id);
+      row.fill.style.width = `${section.coveragePercent}%`;
+      row.pct.textContent = `${section.coveragePercent}%`;
       for (const question of section.questions) {
         const controls = this.controls.get(question.id);
         controls.select.value = question.answer === "unanswered" ? CLEAR : question.answer;

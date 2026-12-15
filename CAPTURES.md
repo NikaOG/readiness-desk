@@ -6,7 +6,7 @@ Use the public site, a browser window about 1280 px wide, no personal bookmarks 
 |---|---|---|
 | 1 | `01-home.png` | Top of the page: title, one-sentence promise, "How it works". |
 | 2 | `02-review.png` | The review with a few answers filled in: the summary line, the open points and the first section. |
-| 3 | `03-chat-guide.png` | The assistant answering "Which sections of the checklist should I start with?" (with the settings panel closed). |
+| 3 | `03-chat-guide.png` | The assistant (right column, first screen) answering "Which sections of the checklist should I start with?" after pressing the "Where do I start?" button. |
 | 4 | `04-paragraph-review.png` | A pasted problem statement and the reviewer's reply: covered, vague, no source. |
 | 5 | `05-recorded-answers.png` | The page's answers updated after telling the assistant. |
 | 6 | `06-confirm-dialog.png` | The "Clear all your answers?" confirmation dialog. |

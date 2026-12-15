@@ -1,26 +1,98 @@
-:root { --ink: #16202f; --muted: #51606f; --line: #d5dbe3; --bg: #f7f8fa; --primary: #1d4ed8; --card: #ffffff; }
-* { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-.top { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
-.brand { margin: 0; font-weight: 700; }
-nav a { margin-left: 18px; color: var(--primary); text-decoration: none; }
-main { max-width: 860px; margin: 0 auto; padding: 24px; }
-.hero { padding: 32px 0 8px; }
-h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; }
-h2 { margin-top: 40px; }
-.lead { font-size: 1.1rem; color: var(--muted); }
-.button, button { background: var(--primary); color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
-.rubric-section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
-.rubric-section h3 { margin: 0; }
-.section-coverage { margin: 2px 0 4px; font-weight: 600; color: var(--primary); }
-.section-brief, .note, .question-why { color: var(--muted); font-size: .92rem; margin: 4px 0; }
-.question { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+/* Readiness Desk. Flat, square-cornered, editorial. One accent colour. */
+:root {
+  --ink: #15181d;
+  --muted: #4b5563;
+  --line: #15181d;
+  --hair: #cfd3d8;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --accent: #1a3fa8;
+  --warn: #8a1c1c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; border-radius: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 16px/1.6 var(--sans); color: var(--ink); background: var(--bg); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 32px; border-bottom: 2px solid var(--line); background: var(--bg); }
+.brand { margin: 0; font: 700 1.05rem var(--serif); letter-spacing: .02em; }
+.top nav a { margin-left: 24px; text-decoration: none; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
+.top nav a:hover { text-decoration: underline; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 32px 40px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; padding: 40px 0 32px; align-items: start; }
+h1 { font: 700 2.6rem/1.1 var(--serif); margin: 0 0 16px; letter-spacing: -.01em; }
+h2 { font: 700 1.6rem/1.2 var(--serif); margin: 48px 0 12px; }
+h3 { font: 700 1.1rem var(--serif); margin: 0; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 34em; margin: 0 0 24px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
+
+.overview { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--line); }
+.overview li { display: grid; grid-template-columns: 9em 1fr 3.2em; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.overview a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.overview a:hover { text-decoration: underline; }
+.meter { height: 8px; background: var(--hair); position: relative; }
+.meter span { display: block; height: 100%; background: var(--accent); width: 0; }
+.overview .pct { text-align: right; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.overview-note { color: var(--muted); font-size: .88rem; margin: 10px 0 0; }
+
+.button, button { background: var(--accent); color: #fff; border: 2px solid var(--accent); padding: 9px 18px; font: 600 .95rem var(--sans); cursor: pointer; text-decoration: none; display: inline-block; }
+.button:hover, button:hover { background: var(--ink); border-color: var(--ink); }
+button.quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
+button.quiet:hover { background: var(--ink); color: #fff; }
+
+.assistant { margin: 0; }
+.assistant h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.assistant-note { color: var(--muted); font-size: .85rem; margin: 6px 0 10px; }
+#assistant-status { font-size: .85rem; margin: 6px 0; color: var(--muted); }
+.prompts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.prompts button { background: var(--panel); color: var(--ink); border: 1px solid var(--ink); padding: 6px 12px; font: 500 .85rem var(--sans); text-align: left; }
+.prompts button:hover { background: var(--ink); color: #fff; }
+.cannot { border-left: 4px solid var(--ink); padding: 4px 12px; margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
+
+#how ol { padding-left: 1.2em; max-width: 46em; }
+
+.rubric-section { background: var(--panel); border: 1px solid var(--ink); margin: 12px 0; }
+.rubric-section > summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 20px; cursor: pointer; list-style: none; }
+.rubric-section > summary::-webkit-details-marker { display: none; }
+.rubric-section > summary::before { content: "+"; font-weight: 700; width: 1em; flex: none; }
+.rubric-section[open] > summary::before { content: "\2212"; }
+.rubric-section[open] > summary { border-bottom: 1px solid var(--ink); }
+.rubric-section > summary h3 { flex: 1; }
+.section-coverage { margin: 0; font-size: .88rem; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.section-brief { color: var(--muted); margin: 0; padding: 12px 20px 0; font-size: .95rem; }
+.question { padding: 16px 20px; border-top: 1px solid var(--hair); display: grid; gap: 8px; }
+.rubric-section .section-brief + .question { border-top: 0; }
 .question-text { margin: 0; font-weight: 600; }
-select, input[type=text] { font: inherit; padding: 8px; border: 1px solid #9aa6b3; border-radius: 6px; width: 100%; max-width: 100%; background: #fff; color: var(--ink); }
-.problem { color: #9b1c1c; min-height: 1.4em; }
-footer { max-width: 860px; margin: 0 auto; padding: 24px; color: var(--muted); }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; }
+select, input[type=text] { font: inherit; padding: 8px 10px; border: 1px solid var(--ink); width: 100%; background: #fff; color: var(--ink); }
+.question-why { font-size: .9rem; color: var(--muted); }
+.question-why summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.question-why p { margin: 6px 0 0; }
+
+.problem { color: var(--warn); min-height: 1.4em; font-weight: 600; }
+.summary-line { font-size: 1.1rem; margin: 0; }
+.review-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+#gap-list { padding-left: 1.2em; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 4px; }
+.note { color: var(--muted); font-size: .88rem; }
+#limits { max-width: 46em; padding-left: 1.2em; }
+footer { max-width: 1240px; margin: 0 auto; padding: 24px 32px 48px; color: var(--muted); border-top: 2px solid var(--line); }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  h1 { font-size: 2.1rem; }
+  .question-row { grid-template-columns: 1fr; }
+  .top, main, footer { padding-left: 16px; padding-right: 16px; }
+  .overview li { grid-template-columns: 7em 1fr 3.2em; }
+}
+
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
-.assistant { margin-top: 48px; }
+
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
@@ -114,3 +186,23 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* Readiness Desk overrides for the assistant: square corners, flat look, shorter chat. */
+#agent-app {
+  --ns-font: var(--sans);
+  --ns-bg: #ffffff;
+  --ns-fg: #15181d;
+  --ns-primary: #1a3fa8;
+  --ns-accent: #1a3fa8;
+  --ns-border: #15181d;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f1efe9;
+  --ns-muted: #4b5563;
+}
+.assistant-panels { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+#agent-app, #agent-app *, #agent-app *::before, #agent-app *::after,
+dialog, dialog *, .assistant-review { border-radius: 0 !important; box-shadow: none !important; }
+#agent-app .ns-chat { border: 1px solid var(--ink); }
+.assistant-review { border: 2px solid var(--ink); }
+.assistant-review .assistant-decline { border-width: 2px; }

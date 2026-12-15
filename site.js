@@ -58,6 +58,7 @@ export class AssistantMount {
       if (!needsKey) {
         AssistantMount.greet();
       }
+      AssistantMount.wirePrompts();
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -65,6 +66,38 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Make each example button type its question into the chat and send it. Without a key
+   * the chat cannot answer, so the question is only typed and the visitor is shown the
+   * settings.
+   */
+  static wirePrompts() {
+    for (const button of document.querySelectorAll("#prompts button")) {
+      button.addEventListener("click", AssistantMount.usePrompt.bind(null, button.dataset.prompt));
+    }
+  }
+
+  /**
+   * Type one example question into the chat input, and send it when the chat has a key.
+   *
+   * :param text: The question.
+   */
+  static usePrompt(text) {
+    const input = document.querySelector("#ns-input");
+    if (!input) {
+      return;
+    }
+    input.value = text;
+    input.dispatchEvent(new Event("input", {bubbles: true}));
+    input.focus();
+    if (AssistantMount.needsKey(AssistantMount.engine)) {
+      document.querySelector("#assistant-status").textContent = "Add your AI provider key in AI model settings below the chat, then press Send.";
+      return;
+    }
+    const send = [...document.querySelectorAll("#agent-app button")].find((candidate) => candidate.textContent.trim() === "Send");
+    send?.click();
   }
 
   /**

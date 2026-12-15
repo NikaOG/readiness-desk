@@ -336,3 +336,14 @@ test("the rubric has 26 unique questions with a reason and a have-ready line eac
     assert.ok(q.text && q.why && q.ready);
   }
 });
+
+test("the overview and the copied text come from the founder's own answers", async () => {
+  const registry = await Harness.registry();
+  await Harness.call(registry, "set_answers", { entries: [{ id: "problem-who", answer: "yes" }, { id: "market-method", answer: "no" }] });
+  const text = App.page.copyText();
+  assert.match(text, /^Open points \(2 of 26 answered\)/);
+  assert.ok(text.includes("- [no] If you quote a market size"));
+  assert.ok(!text.includes("Can you say in one sentence who has the problem?"));
+  assert.equal(App.page.overview.get("problem").pct.textContent, "20%");
+  assert.equal(App.page.overview.get("problem").fill.style.width, "20%");
+});

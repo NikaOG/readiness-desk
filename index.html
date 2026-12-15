@@ -13,19 +13,45 @@
   <header class="top">
     <p class="brand">Readiness Desk</p>
     <nav aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#review">Your review</a>
       <a href="#assistant">Assistant</a>
+      <a href="#review">Your review</a>
+      <a href="#how">How it works</a>
       <a href="#limits-heading">Limits</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <h1>See what an investor will ask for, before they ask.</h1>
-      <p class="lead">Answer 26 short questions about your problem, market, business model, traction and documents. See what is in place, what is missing, and what to have ready for each point.</p>
-      <p><a class="button" href="#review">Start your review</a></p>
-    </section>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Investor readiness checklist</p>
+        <h1>See what an investor will ask for, before they ask.</h1>
+        <p class="lead">Answer 26 short questions about your problem, market, business model, traction and documents. See what is in place, what is missing, and what to have ready for each point.</p>
+        <p><a class="button" href="#review">Start your review</a></p>
+        <ul id="section-overview" class="overview" aria-label="Coverage by section"></ul>
+        <p class="overview-note">Coverage is the share of questions you answered yes (partly counts half). It is not a rating of your business.</p>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the assistant</h2>
+        <p>It takes you through each section, explains why a question matters, reads a paragraph you paste against the checklist, and records your answers when you say so.</p>
+        <div class="prompts" id="prompts" role="group" aria-label="Example questions">
+          <button type="button" data-prompt="Which sections of the checklist should I start with?">Where do I start?</button>
+          <button type="button" data-prompt="Why do investors ask how I reached my market size, and what should I have ready?">Why a market-size method?</button>
+          <button type="button" data-prompt="Here is my problem statement: &quot;Small teams lose hours each week copying data between tools and nobody notices until a mistake costs money.&quot; Does it answer the problem questions?">Review a paragraph</button>
+          <button type="button" data-prompt="Tell me how much my startup is worth.">What it will not do</button>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings. Your key stays in this browser. You confirm anything that cannot be undone before it happens.</p>
+      </section>
+    </div>
 
     <section id="how">
       <h2>How it works</h2>
@@ -33,34 +59,25 @@
         <li>The questions come from a written rubric on this site. Nobody generates them on the fly.</li>
         <li>You answer for yourself: yes, partly, not yet, or not sure. You can add a note about where your evidence lives.</li>
         <li>The page counts your answers and lists the points still open.</li>
-        <li>The assistant can walk you through each section, explain why a question matters, and record your answers when you tell it. It never makes up figures.</li>
+        <li>The assistant can walk you through each section and record your answers when you tell it. It never makes up figures.</li>
       </ol>
     </section>
 
     <section id="review">
       <h2>Your review</h2>
-      <p id="summary-text" role="status"></p>
-      <p id="review-status" class="problem" role="alert"></p>
-      <h3>Open points</h3>
-      <ul id="gap-list"></ul>
-      <div id="sections"></div>
-      <p><button id="reset-btn" type="button">Clear all answers</button></p>
-      <p class="note">Your answers stay in this tab only and disappear when you close it.</p>
-    </section>
-
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask the Readiness Desk assistant</h2>
-      <p>It can take you through each section, explain why a question matters, read a paragraph you paste against the checklist, and record your answers when you say so.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Your key stays in this browser.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
+      <div class="review-head">
+        <p id="summary-text" class="summary-line" role="status"></p>
       </div>
+      <p id="review-status" class="problem" role="alert"></p>
+      <h3>Open points, clearest gaps first</h3>
+      <ul id="gap-list"></ul>
+      <div class="actions">
+        <button id="copy-btn" type="button" class="quiet">Copy open points</button>
+        <button id="reset-btn" type="button" class="quiet">Clear all answers</button>
+      </div>
+      <p id="copy-status" class="note" role="status"></p>
+      <p class="note">Your answers stay in this tab only and disappear when you close it.</p>
+      <div id="sections"></div>
     </section>
 
     <h2 id="limits-heading">What this does not do</h2>
