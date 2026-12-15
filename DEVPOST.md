@@ -1,6 +1,6 @@
 # Devpost text: Readiness Desk (Open Agentic Web Challenge)
 
-Paste the sections below into the Devpost form. Everything is written in English, as the form expects. Replace `<PUBLIC SITE URL>` and `<YOUTUBE URL>` once they exist.
+Paste the sections below into the Devpost form. Everything is written in English, as the form expects. Replace `https://nikaog.github.io/readiness-desk/` and `<YOUTUBE URL>` once they exist.
 
 ## Project name
 Readiness Desk
@@ -47,7 +47,7 @@ We have not tested it with real founders yet, and we do not claim any users, cus
 HTML, CSS and JavaScript (ES modules), the Open Agentic Web browser runtime from the challenge repository (the agentify-website skill's runtime, unchanged), Neuro SAN agent network format (HOCON source, JSON output), Node.js for the build and the tests.
 
 ## Try it
-- Site: <PUBLIC SITE URL>
+- Site: https://nikaog.github.io/readiness-desk/
 - Video: <YOUTUBE URL>
 - To use the assistant, open the "AI model settings" panel under the chat and add your own key for a provider that allows browser calls. The checklist itself works without a key.
 - A good first try: ask "Which sections of the checklist should I start with?", then paste a short problem statement and ask whether it answers the problem questions, then ask it to record your answers.

@@ -35,7 +35,7 @@ node --test "tests/*.test.mjs"
 
 ## Network URL
 
-The folder that holds `agent-manifest.json`, then `readiness_desk`, for example `https://<host>/readiness_desk`. Other agent sites that call it get no page actions except the shared read: their assistant points to this site's page for the review itself.
+The folder that holds `agent-manifest.json`, then `readiness_desk`: `https://nikaog.github.io/readiness-desk/readiness_desk`. Other agent sites that call it get no page actions except the shared read: their assistant points to this site's page for the review itself.
 
 ## Privacy
 
@@ -43,7 +43,7 @@ The assistant sends the visitor's messages, and the page data it reads (the chec
 
 ## Hosting
 
-Any static host works over HTTPS. Serve with the headers in `_headers` (Netlify-style; on other hosts set the same headers). Do not add `X-Frame-Options` or `frame-ancestors` for `bridge/`.
+Hosted on GitHub Pages (https://nikaog.github.io/readiness-desk/), which already sends the CORS header on every file, but cannot send `_headers` (so no Content-Security-Policy on `runtime/sandbox-worker.js`). `.nojekyll` makes it serve `.well-known/`. Any static host works over HTTPS. Serve with the headers in `_headers` (Netlify-style; on other hosts set the same headers). Do not add `X-Frame-Options` or `frame-ancestors` for `bridge/`.
 
 ## Limits
 
